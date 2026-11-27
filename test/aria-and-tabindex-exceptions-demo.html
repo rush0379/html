@@ -6,6 +6,11 @@
     <title>ARIA and Tabindex Exceptions</title>
   </head>
   <body>
+    <!--
+      Exception 1: Disambiguating multiple <nav> landmarks.
+      <nav> already has a navigation landmark role natively, so it doesn't need role="navigation".
+      Adding aria-label="Primary" distinguishes this header nav from the footer nav for screen readers.
+    -->
     <header>
       <nav aria-label="Primary">
         <a href="#courses">Courses</a>
@@ -14,10 +19,20 @@
     </header>
 
     <main>
+      <!--
+        Exception 2: Programmatic focus target (-1) + live announcement on a non-interactive container.
+        - hidden: Keeps the error box unrendered until revealed (typically when validation fails).
+        - tabindex="-1": Excludes this <div> from normal Tab key order while allowing scripts to focus it directly.
+        - aria-live="assertive": Tells screen readers to announce urgent error updates promptly.
+      -->
       <div id="form-errors" tabindex="-1" aria-live="assertive" hidden>
         <p>Please fix the highlighted fields before submitting.</p>
       </div>
 
+      <!--
+        Native form controls: <label for="...">, <input>, and <button type="submit">
+        already provide accessible names, roles, and Tab/Enter keyboard behavior without extra ARIA or tabindex.
+      -->
       <form action="#top" method="post">
         <label for="student-email">Email</label>
         <input type="email" id="student-email" name="student-email" required />
@@ -25,6 +40,9 @@
       </form>
     </main>
 
+    <!--
+      Exception 1 (continued): Distinct accessible name ("Footer") for a second <nav> on the same page.
+    -->
     <footer>
       <nav aria-label="Footer">
         <a href="#privacy">Privacy</a>
