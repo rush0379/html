@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARIA and Tabindex Exceptions</title>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Primary">
+        <a href="#courses">Courses</a>
+        <a href="#help">Help</a>
+      </nav>
+    </header>
+
+    <main>
+      <div id="form-errors" tabindex="-1" aria-live="assertive" hidden>
+        <p>Please fix the highlighted fields before submitting.</p>
+      </div>
+
+      <form action="#top" method="post">
+        <label for="student-email">Email</label>
+        <input type="email" id="student-email" name="student-email" required />
+        <button type="submit">Continue</button>
+      </form>
+    </main>
+
+    <footer>
+      <nav aria-label="Footer">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+      </nav>
+    </footer>
+  </body>
+</html>
