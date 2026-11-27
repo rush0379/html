@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Real World DOM Demo</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .signup-box {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        width: 320px;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        border: 2px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+        outline: none;
+      }
+      /* These utility classes will be flipped toggled by the DOM bridge */
+      .invalid {
+        color: #e74c3c;
+        font-weight: bold;
+      }
+      .valid {
+        color: #2ecc71;
+        font-weight: bold;
+      }
+      .input-error {
+        border-color: #e74c3c;
+      }
+      .input-success {
+        border-color: #2ecc71;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. THE VIEW (What the user sees) -->
+    <div class="signup-box">
+      <h3>Create a Password</h3>
+      <input
+        type="password"
+        id="password-input"
+        placeholder="Type your password..."
+      />
+
+      <p id="status-msg" class="invalid">
+        ❌ Too short (Must be 8+ characters)
+      </p>
+    </div>
+
+    <!-- 2. THE DOM BRIDGE CODE -->
+    <script>
+      // STEP A: Grab the hooks from the HTML page
+      const passwordInput = document.getElementById("password-input");
+      const statusMessage = document.getElementById("status-msg");
+
+      // STEP B: Listen for the user typing (The 'input' event)
+      passwordInput.addEventListener("input", function () {
+        // Get the current text typed inside the input box
+        const currentText = passwordInput.value;
+
+        // STEP C: Run our business logic
+        if (currentText.length >= 8) {
+          // STEP D: Walk the DOM bridge to update the UI into a success state
+          statusMessage.textContent = "✅ Password looks strong!";
+          statusMessage.className = "valid"; // Switches red text to green text
+          passwordInput.className = "input-success"; // Turns the input border green
+        } else {
+          // STEP E: Walk the DOM bridge to update the UI into a failure state
+          statusMessage.textContent = "❌ Too short (Must be 8+ characters)";
+          statusMessage.className = "invalid"; // Switches green text to red text
+          passwordInput.className = "input-error"; // Turns the input border red
+        }
+      });
+    </script>
+  </body>
+</html>

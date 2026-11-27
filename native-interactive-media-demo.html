@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Native Interactivity and Responsive Media Demo</title>
+  </head>
+  <body>
+    <header>
+      <h1>Photo Guide</h1>
+    </header>
+
+    <main>
+      <article>
+        <h2>Desert Trail Overview</h2>
+
+        <picture>
+          <source
+            media="(min-width: 768px)"
+            srcset="desert-wide-800.avif 800w, desert-wide-1600.avif 1600w"
+            sizes="100vw"
+            type="image/avif"
+          />
+          <source
+            srcset="desert-square-400.webp 400w, desert-square-800.webp 800w"
+            sizes="100vw"
+            type="image/webp"
+          />
+          <img
+            src="desert-square-800.jpg"
+            alt="Sunlit desert trail winding past rocky ridges under a clear sky"
+            width="800"
+            height="600"
+            loading="lazy"
+          />
+        </picture>
+
+        <p>
+          Carry plenty of water and start early before midday heat peaks along
+          exposed ridges.
+        </p>
+
+        <details>
+          <summary>Trail gear checklist</summary>
+          <ul>
+            <li>At least 3 liters of water per person</li>
+            <li>Wide-brimmed hat and sunscreen</li>
+            <li>Offline trail map</li>
+          </ul>
+        </details>
+
+        <button type="button" id="open-safety-dialog">Heat safety notes</button>
+      </article>
+
+      <dialog id="safety-dialog" aria-labelledby="safety-dialog-title">
+        <h2 id="safety-dialog-title">Heat Safety Notes</h2>
+        <p>
+          Turn back early if anyone experiences dizziness, headaches, or nausea.
+        </p>
+        <form method="dialog">
+          <button type="submit">Close</button>
+        </form>
+      </dialog>
+    </main>
+
+    <script type="module">
+      const openButton = document.querySelector("#open-safety-dialog");
+      const safetyDialog = document.querySelector("#safety-dialog");
+
+      if (openButton && safetyDialog) {
+        openButton.addEventListener("click", () => {
+          safetyDialog.showModal();
+        });
+      }
+    </script>
+  </body>
+</html>

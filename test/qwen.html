@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Tidewater Roasters — a coastal micro-roastery tracing single-origin beans from tide to cup."
+    />
+    <meta name="theme-color" content="#0b2545" />
+    <title>Tidewater Roasters · Single-Origin Coastal Coffee</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230b2545'/%3E%3Cpath d='M20 38c4-6 20-6 24 0' stroke='%23e0c097' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --ink: #0b2545;
+        --cream: #f5ecd7;
+        --sand: #e0c097;
+        --copper: #b85c38;
+        --foam: #fdfaf3;
+        --shadow: 0 10px 30px -12px rgba(11, 37, 69, 0.35);
+        --radius: 14px;
+        --serif:
+          "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--foam);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+        margin: 0 0 0.5em;
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 5vw, 4rem);
+      }
+      h2 {
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+      }
+      h3 {
+        font-size: 1.15rem;
+      }
+
+      p {
+        margin: 0 0 1em;
+      }
+
+      a {
+        color: var(--copper);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        color: var(--ink);
+      }
+
+      .wrap {
+        width: min(72rem, 100% - 3rem);
+        margin-inline: auto;
+      }
+
+      /* ---------- Header & Nav ---------- */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(253, 250, 243, 0.85);
+        backdrop-filter: saturate(180%) blur(12px);
+        border-bottom: 1px solid rgba(11, 37, 69, 0.08);
+      }
+
+      .site-header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block: 1rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--sand);
+        display: grid;
+        place-items: center;
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 1.1rem;
+      }
+
+      .primary-nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 1.75rem;
+      }
+
+      .primary-nav a {
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+      }
+
+      .primary-nav a[aria-current="page"] {
+        color: var(--copper);
+        font-weight: 600;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        padding-block: clamp(3rem, 8vw, 6rem);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      @media (min-width: 52rem) {
+        .hero-grid {
+          grid-template-columns: 1.05fr 1fr;
+          gap: 4rem;
+        }
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.8rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--copper);
+        margin-bottom: 1rem;
+      }
+
+      .lede {
+        font-size: 1.125rem;
+        max-width: 38ch;
+        color: rgba(11, 37, 69, 0.78);
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.75rem;
+      }
+
+      .btn {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        padding: 0.85rem 1.5rem;
+        border-radius: 999px;
+        font: inherit;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease,
+          background 160ms ease;
+      }
+
+      .btn-primary {
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1.5px var(--ink);
+      }
+
+      .btn-ghost:hover {
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      .hero-media {
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        aspect-ratio: 4 / 5;
+        background: var(--sand);
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* ---------- Article / Story ---------- */
+      .story {
+        padding-block: clamp(3rem, 7vw, 5rem);
+        background: var(--cream);
+      }
+
+      .story-grid {
+        display: grid;
+        gap: 2rem;
+      }
+
+      @media (min-width: 52rem) {
+        .story-grid {
+          grid-template-columns: 1fr 1.4fr;
+          gap: 4rem;
+        }
+      }
+
+      details {
+        border-top: 1px solid rgba(11, 37, 69, 0.15);
+        padding: 1.25rem 0;
+      }
+
+      details:last-of-type {
+        border-bottom: 1px solid rgba(11, 37, 69, 0.15);
+      }
+
+      summary {
+        cursor: pointer;
+        font-family: var(--serif);
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--ink);
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      summary::after {
+        content: "+";
+        font-family: var(--sans);
+        font-weight: 400;
+        font-size: 1.5rem;
+        color: var(--copper);
+        transition: transform 200ms ease;
+      }
+
+      details[open] summary::after {
+        content: "−";
+      }
+
+      details > *:not(summary) {
+        margin-top: 0.75rem;
+        color: rgba(11, 37, 69, 0.8);
+      }
+
+      /* ---------- Brew Section ---------- */
+      .brew {
+        padding-block: clamp(3rem, 7vw, 5rem);
+      }
+
+      .brew-grid {
+        display: grid;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      @media (min-width: 40rem) {
+        .brew-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 60rem) {
+        .brew-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .brew-card {
+        background: var(--foam);
+        border: 1px solid rgba(11, 37, 69, 0.08);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .brew-card h3 {
+        margin: 0;
+      }
+
+      .brew-card .method {
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--copper);
+      }
+
+      .brew-card .ratio {
+        font-family: var(--serif);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin: 0.5rem 0;
+      }
+
+      .brew-card p {
+        margin: 0;
+        color: rgba(11, 37, 69, 0.75);
+        font-size: 0.95rem;
+      }
+
+      /* ---------- Beans Section ---------- */
+      .beans {
+        padding-block: clamp(3rem, 7vw, 5rem);
+        background: var(--cream);
+      }
+
+      .bean-grid {
+        display: grid;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      @media (min-width: 40rem) {
+        .bean-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 60rem) {
+        .bean-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .bean-card {
+        background: var(--foam);
+        border: 1px solid rgba(11, 37, 69, 0.08);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 200ms ease,
+          box-shadow 200ms ease;
+      }
+
+      .bean-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+
+      .bean-card img {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        display: block;
+        background: var(--sand);
+      }
+
+      .bean-card-body {
+        padding: 1.25rem 1.25rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        flex: 1;
+      }
+
+      .bean-card h3 {
+        margin: 0;
+      }
+
+      .bean-meta {
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--copper);
+      }
+
+      .bean-card p {
+        margin: 0;
+        color: rgba(11, 37, 69, 0.75);
+        font-size: 0.95rem;
+      }
+
+      .bean-card .btn {
+        margin-top: auto;
+        align-self: flex-start;
+        padding: 0.6rem 1.1rem;
+        font-size: 0.9rem;
+      }
+
+      /* ---------- Newsletter ---------- */
+      .newsletter {
+        padding-block: clamp(3rem, 7vw, 5rem);
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      .newsletter h2 {
+        color: var(--cream);
+      }
+
+      .newsletter p {
+        color: rgba(245, 236, 215, 0.75);
+        max-width: 46ch;
+      }
+
+      .newsletter-form {
+        margin-top: 1.5rem;
+        display: grid;
+        gap: 0.75rem;
+        max-width: 32rem;
+      }
+
+      @media (min-width: 36rem) {
+        .newsletter-form {
+          grid-template-columns: 1fr auto;
+          align-items: end;
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .field label {
+        font-size: 0.8rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--sand);
+      }
+
+      .field input {
+        appearance: none;
+        border: 0;
+        border-bottom: 1.5px solid rgba(224, 192, 151, 0.4);
+        background: transparent;
+        color: var(--cream);
+        font: inherit;
+        font-size: 1.05rem;
+        padding: 0.5rem 0;
+      }
+
+      .field input:focus {
+        outline: 0;
+        border-bottom-color: var(--sand);
+      }
+
+      .field input::placeholder {
+        color: rgba(245, 236, 215, 0.4);
+      }
+
+      .field input:invalid:not(:placeholder-shown) {
+        border-bottom-color: #e07a5f;
+      }
+
+      .newsletter .btn-primary {
+        background: var(--sand);
+        color: var(--ink);
+      }
+
+      .newsletter .btn-primary:hover {
+        background: var(--cream);
+      }
+
+      /* ---------- Footer ---------- */
+      .site-footer {
+        padding-block: 2.5rem;
+        background: var(--foam);
+        border-top: 1px solid rgba(11, 37, 69, 0.08);
+        font-size: 0.9rem;
+        color: rgba(11, 37, 69, 0.7);
+      }
+
+      .site-footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .site-footer nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 1.25rem;
+      }
+
+      .site-footer a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover {
+        color: var(--copper);
+      }
+
+      /* ---------- Dialog ---------- */
+      dialog {
+        border: 0;
+        border-radius: var(--radius);
+        padding: 0;
+        max-width: 28rem;
+        width: calc(100% - 2rem);
+        background: var(--foam);
+        color: var(--ink);
+        box-shadow: 0 30px 80px -20px rgba(11, 37, 69, 0.5);
+        overflow: hidden;
+      }
+
+      dialog::backdrop {
+        background: rgba(11, 37, 69, 0.55);
+        backdrop-filter: blur(4px);
+      }
+
+      .dialog-media img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        display: block;
+      }
+
+      .dialog-body {
+        padding: 1.5rem 1.75rem 1.75rem;
+      }
+
+      .dialog-body h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .dialog-body .price {
+        color: var(--copper);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+
+      .dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        margin-top: 1.25rem;
+      }
+
+      .dialog-close {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        font: inherit;
+        color: var(--ink);
+        padding: 0.6rem 1rem;
+        border-radius: 999px;
+      }
+
+      .dialog-close:hover {
+        background: rgba(11, 37, 69, 0.06);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="Tidewater Roasters — home">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span>Tidewater Roasters</span>
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#story">Story</a></li>
+            <li><a href="#beans">Beans</a></li>
+            <li><a href="#brew">Brew</a></li>
+            <li><a href="#newsletter">Journal</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="eyebrow">Est. 2014 · Halifax, NS</span>
+            <h1 id="hero-heading">
+              Coffee roasted by the same tide that wakes the city.
+            </h1>
+            <p class="lede">
+              We source single-origin beans from smallholder farms, roast them
+              in batches of forty pounds, and ship them within seventy-two hours
+              of the drum cooling. No blends. No shortcuts. Just the coast in a
+              cup.
+            </p>
+            <div class="cta-row">
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-open-dialog="quickview"
+              >
+                Quick view · Mahiga AA
+              </button>
+              <a class="btn btn-ghost" href="#beans">Browse the shelf</a>
+            </div>
+          </div>
+          <figure class="hero-media">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=80"
+              alt="A ceramic pour-over dripper steaming over a wooden counter beside a window overlooking a grey harbour."
+              width="1400"
+              height="1750"
+              fetchpriority="high"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="story" id="story" aria-labelledby="story-heading">
+        <div class="wrap story-grid">
+          <div>
+            <span class="eyebrow">Our Practice</span>
+            <h2 id="story-heading">From tide line to tasting cup.</h2>
+            <p>
+              Every lot we carry is traceable to a named farmer and a single
+              harvest window. We cup each arrival blind, publish our scores, and
+              return the notes to the producer. Transparency is not a marketing
+              word here — it is the ledger.
+            </p>
+          </div>
+          <article aria-labelledby="faq-heading">
+            <h3 id="faq-heading" class="sr-only">Frequently asked questions</h3>
+
+            <details name="faq">
+              <summary>Where do your beans come from?</summary>
+              <p>
+                We work with six partner cooperatives across Ethiopia, Colombia,
+                and Kenya, plus a rotating guest lot from a different origin
+                each season. Every bag lists the farm, altitude, and processing
+                method.
+              </p>
+            </details>
+
+            <details name="faq">
+              <summary>How fresh is "fresh" at Tidewater?</summary>
+              <p>
+                We roast Monday, Wednesday, and Friday. Orders placed before 9
+                AM Atlantic ship the same afternoon. Most customers receive
+                their coffee within two days of the roast date stamped on the
+                bag.
+              </p>
+            </details>
+
+            <details name="faq">
+              <summary>Do you offer subscriptions?</summary>
+              <p>
+                Yes — our <em>Fog Signal</em> subscription ships a different
+                single-origin every two weeks, with tasting notes and a
+                suggested brew recipe tuned to the bean's density and moisture.
+              </p>
+            </details>
+
+            <details name="faq">
+              <summary>Can I visit the roastery?</summary>
+              <p>
+                Walk-in tastings run Saturday mornings from 9 to noon at our
+                Gottingen Street shop. Group cuppings can be booked through the
+                journal below.
+              </p>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section class="brew" id="brew" aria-labelledby="brew-heading">
+        <div class="wrap">
+          <span class="eyebrow">Brewing Guides</span>
+          <h2 id="brew-heading">Three methods, three rituals.</h2>
+
+          <div class="brew-grid">
+            <article class="brew-card">
+              <span class="method">Pour Over</span>
+              <h3>V60</h3>
+              <p class="ratio">1:16 · 20g coffee · 320g water</p>
+              <p>
+                Bloom with 60g water for 30 seconds. Pour in slow concentric
+                circles to 200g by 1:30, then to 320g by 2:30. Total brew time:
+                3:00–3:30. Best for light roasts with floral or fruity notes.
+              </p>
+            </article>
+
+            <article class="brew-card">
+              <span class="method">Immersion</span>
+              <h3>French Press</h3>
+              <p class="ratio">1:15 · 30g coffee · 450g water</p>
+              <p>
+                Coarse grind. Pour all water at once, stir gently, steep for 4
+                minutes. Press slowly and decant immediately to avoid
+                over-extraction. Ideal for medium roasts with chocolate or nutty
+                profiles.
+              </p>
+            </article>
+
+            <article class="brew-card">
+              <span class="method">Pressure</span>
+              <h3>AeroPress</h3>
+              <p class="ratio">1:12 · 17g coffee · 200g water</p>
+              <p>
+                Inverted method. Add coffee, pour water to 200g, stir 10 times,
+                steep 1:30, then press for 30 seconds. Dilute to taste.
+                Versatile for any roast level.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="beans" id="beans" aria-labelledby="beans-heading">
+        <div class="wrap">
+          <span class="eyebrow">This Week's Shelf</span>
+          <h2 id="beans-heading">Three lots, three stories.</h2>
+
+          <div class="bean-grid">
+            <article class="bean-card">
+              <img
+                src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1100&q=80"
+                alt="Close-up of roasted coffee beans with a warm amber sheen."
+                width="1100"
+                height="733"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="bean-card-body">
+                <span class="bean-meta">Ethiopia · Yirgacheffe</span>
+                <h3>Mahiga AA</h3>
+                <p>
+                  Washed. Jasmine, bergamot, stone fruit. A bright, tea-like cup
+                  that lingers.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  data-open-dialog="quickview"
+                >
+                  Tasting notes
+                </button>
+              </div>
+            </article>
+
+            <article class="bean-card">
+              <img
+                src="https://images.unsplash.com/photo-1559525839-d9acfd0268cb?w=1100&q=80"
+                alt="Hands cradling freshly roasted coffee beans in a wooden bowl."
+                width="1100"
+                height="733"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="bean-card-body">
+                <span class="bean-meta">Colombia · Huila</span>
+                <h3>Finca El Mirador</h3>
+                <p>
+                  Honey processed. Milk chocolate, tangerine, brown sugar.
+                  Comforting and round.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  data-open-dialog="quickview"
+                >
+                  Tasting notes
+                </button>
+              </div>
+            </article>
+
+            <article class="bean-card">
+              <img
+                src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1100&q=80"
+                alt="A glass Chemex brewer filled with dark coffee beside a linen napkin."
+                width="1100"
+                height="733"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="bean-card-body">
+                <span class="bean-meta">Kenya · Nyeri</span>
+                <h3>Karogoto Peaberry</h3>
+                <p>
+                  Washed. Blackcurrant, tomato, raw cane. Juicy, electric,
+                  unapologetic.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  data-open-dialog="quickview"
+                >
+                  Tasting notes
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="newsletter"
+        id="newsletter"
+        aria-labelledby="newsletter-heading"
+      >
+        <div class="wrap">
+          <span class="eyebrow">The Fog Signal</span>
+          <h2 id="newsletter-heading">Brewing notes, once a fortnight.</h2>
+          <p>
+            A short letter every other Sunday: a new recipe, a producer
+            spotlight, and the occasional argument about grind size. No
+            tracking, no spam — unsubscribe with one click.
+          </p>
+          <form
+            class="newsletter-form"
+            action="/subscribe"
+            method="post"
+            novalidate
+          >
+            <div class="field">
+              <label for="subscriber-name">Your name</label>
+              <input
+                type="text"
+                id="subscriber-name"
+                name="name"
+                placeholder="Isla MacLeod"
+                autocomplete="name"
+                required
+                minlength="2"
+                maxlength="80"
+              />
+            </div>
+            <div class="field">
+              <label for="subscriber-email">Email address</label>
+              <input
+                type="email"
+                id="subscriber-email"
+                name="email"
+                placeholder="you@harbour.ca"
+                autocomplete="email"
+                required
+                inputmode="email"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="quickview" aria-labelledby="quickview-title">
+      <div class="dialog-media">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80"
+          alt="A pour-over of Mahiga AA coffee, steam rising against a harbour window."
+          width="1200"
+          height="750"
+        />
+      </div>
+      <div class="dialog-body">
+        <span class="bean-meta">Ethiopia · Yirgacheffe · 1,950 m</span>
+        <h3 id="quickview-title">Mahiga AA · Washed</h3>
+        <p class="price">$24 · 250 g whole bean</p>
+        <p>
+          Grown by the Mahiga cooperative on red volcanic soil. Picked March
+          2026, wet-processed within six hours, and rested thirty days before
+          release. Brew as a pour-over at 1:16 to let the jasmine open.
+        </p>
+        <div class="dialog-actions">
+          <form method="dialog">
+            <button type="submit" class="dialog-close">Close</button>
+          </form>
+          <button type="button" class="btn btn-primary">Add to bag</button>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Tidewater Roasters · 1427 Gottingen St, Halifax NS</p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="#story">Story</a></li>
+            <li><a href="#beans">Beans</a></li>
+            <li><a href="#brew">Brew</a></li>
+            <li><a href="#newsletter">Journal</a></li>
+            <li><a href="/wholesale">Wholesale</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script defer>
+      (function () {
+        var dialog = document.getElementById("quickview");
+        if (!dialog || typeof dialog.showModal !== "function") return;
+
+        document
+          .querySelectorAll("[data-open-dialog]")
+          .forEach(function (trigger) {
+            trigger.addEventListener("click", function () {
+              dialog.showModal();
+            });
+          });
+
+        dialog.addEventListener("click", function (event) {
+          if (event.target === dialog) dialog.close();
+        });
+      })();
+    </script>
+  </body>
+</html>
